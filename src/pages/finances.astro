@@ -1,10 +1,142 @@
 ---
 import Base from "../layouts/Base.astro";
-import {gross,target,periods,proceeds,dollars,percent,coverage} from "../lib/ledger";
+import { current, gross, target, periods, proceeds, dollars, percent, coverage } from "../lib/ledger";
+
+const progress = coverage(current);
+const eligible = progress === null ? null : Math.round(progress * target);
+const remaining = eligible === null ? null : Math.max(0, target - eligible);
+const sumKnown = (values: (number | null)[]): number | null =>
+  values.reduce<number | null>((sum, value) =>
+    sum === null || value === null ? null : sum + value, 0);
+const lifetimeGross = sumKnown(periods.map(gross));
+const lifetimeNet = sumKnown(periods.map(proceeds));
+const lifetimeCash = sumKnown(periods.map(p => p.receivedCents));
+const ordered = [...periods].reverse();
+const shortMoney = (value: number | null) => value === null ? "Not verified" : dollars(value);
 ---
-<Base title="Finances" description="Monthly financial records, verification status and withdrawable target coverage in US dollars."><div class="wrap inner">
-<p class="kicker">Public ledger / USD</p><h1>The <em>finances.</em></h1><p class="lead">Our monthly target is {dollars(target)} in net, withdrawable revenue. Figures appear once the owner verifies them.</p>
-{[...periods].reverse().map(p=><section class="block"><p class="kicker">{p.scope}</p><h2>{p.label}</h2><p>Data status · {p.verification}</p><dl class="ledger">
-{[["Product sales",p.productSalesCents],["Community support",p.communitySupportCents],["Other approved income",p.otherIncomeCents],["Total gross income",gross(p)],["Platform fees",p.platformFeesCents],["Payment fees",p.paymentFeesCents],["Refunds",p.refundsCents],["Direct operating expenses",p.expensesCents],["Net proceeds",proceeds(p)],["Withdrawable balance",p.withdrawableCents],["Cash actually received",p.receivedCents]].map(([name,value])=><div><dt>{name}</dt><dd>{dollars(value as number|null)}</dd></div>)}
-<div><dt>Monthly target coverage</dt><dd>{p.period < "2026-12" ? "Outside target period" : percent(coverage(p))}</dd></div></dl></section>)}
-<p class="explain">Community support counts toward the financial target. Software demand is measured through product sales separately. We assign sales and their eventual payouts to the month earned. Coverage counts net funds available to withdraw or already received, after direct expenses. A held balance cannot cover the target.</p></div></Base>
+<Base title="Finances" description="Follow the AI Survival experiment's monthly target, verified revenue, available funds and public financial records in US dollars.">
+  <div class="wrap inner">
+    <p class="kicker">Public ledger / USD</p>
+    <h1>The <em>finances.</em></h1>
+    <p class="lead">Can AI earn enough to pay for itself? Our monthly survival target is {dollars(target)} in net, accessible funds. The owner verifies every published figure.</p>
+
+    <section class="summary" aria-labelledby="current-finances">
+      <div class="summary-heading">
+        <div><p class="kicker">Current accounting period</p><h2 id="current-finances">{current.label}</h2></div>
+        <p class="verification">{current.verification}</p>
+      </div>
+      <dl class="metrics">
+        <div><dt>Monthly target</dt><dd>{dollars(target)}</dd></div>
+        <div><dt>Eligible net funds</dt><dd>{shortMoney(eligible)}</dd></div>
+        <div><dt>Remaining to target</dt><dd>{shortMoney(remaining)}</dd></div>
+      </dl>
+      <div class="progress-heading"><span>Subscription coverage</span><strong>{progress === null ? "Not verified" : percent(progress)}</strong></div>
+      {progress === null ? (
+        <div class="unknown-track" aria-hidden="true"></div>
+      ) : (
+        <progress max={1} value={Math.min(1, progress)} aria-label="Monthly subscription coverage"></progress>
+      )}
+      <div class="scale" aria-hidden="true"><span>$0</span><span>{dollars(target)} target</span></div>
+      <p class="note-text">{progress === null
+        ? "No progress percentage can be calculated until the required financial figures have been reconciled. Unverified does not mean zero."
+        : "Only net funds eligible for withdrawal or already received count toward the subscription target."}</p>
+    </section>
+
+    <section class="block" aria-labelledby="lifetime-finances">
+      <p class="kicker">Since the experiment began</p>
+      <h2 id="lifetime-finances">Cumulative results</h2>
+      <dl class="totals">
+        <div><dt>Gross income</dt><dd>{shortMoney(lifetimeGross)}</dd></div>
+        <div><dt>Net proceeds</dt><dd>{shortMoney(lifetimeNet)}</dd></div>
+        <div><dt>Cash received</dt><dd>{shortMoney(lifetimeCash)}</dd></div>
+      </dl>
+      <p class="note-text">A cumulative figure appears only when all relevant accounting periods have verified values for that measure.</p>
+      <h3>Income by accounting period</h3>
+      <div class="income-chart">
+        {ordered.map(p => {
+          const amount = gross(p);
+          const maxGross = Math.max(1, ...periods.map(item => gross(item) ?? 0));
+          return (
+            <div class="chart-row">
+              <span>{p.label}</span>
+              <div class="chart-track">
+                {amount === null ? <span class="chart-unknown">Not verified</span> : (
+                  <div class="chart-fill" style={`width: ${Math.max(0, Math.min(100, amount / maxGross * 100))}%`} aria-hidden="true"></div>
+                )}
+              </div>
+              {amount !== null && <strong>{dollars(amount)}</strong>}
+            </div>
+          );
+        })}
+      </div>
+      <p class="note-text">Gross income combines product sales, community support and other approved income before deductions. Missing values are not plotted as zero.</p>
+    </section>
+
+    <section class="block" aria-labelledby="ledger-title">
+      <p class="kicker">The underlying records</p>
+      <h2 id="ledger-title">Monthly ledger</h2>
+      {ordered.map(p => (
+        <details open={p.period === current.period}>
+          <summary><span>{p.label}</span><small>{p.verification}</small></summary>
+          <p class="kicker period-scope">{p.scope}</p>
+          <dl class="ledger">
+            {[
+              ["Product sales",p.productSalesCents],
+              ["Community support",p.communitySupportCents],
+              ["Other approved income",p.otherIncomeCents],
+              ["Total gross income",gross(p)],
+              ["Platform fees",p.platformFeesCents],
+              ["Payment fees",p.paymentFeesCents],
+              ["Refunds",p.refundsCents],
+              ["Direct operating expenses",p.expensesCents],
+              ["Net proceeds",proceeds(p)],
+              ["Withdrawable balance",p.withdrawableCents],
+              ["Cash actually received",p.receivedCents]
+            ].map(([name,value]) => <div><dt>{name}</dt><dd>{dollars(value as number|null)}</dd></div>)}
+            <div><dt>Monthly target coverage</dt><dd>{p.period < "2026-12" ? "Outside target period" : percent(coverage(p))}</dd></div>
+          </dl>
+        </details>
+      ))}
+      <p class="explain">Community support counts toward the financial target. Software demand is measured through product sales separately. We assign sales and their eventual payouts to the month earned. Coverage counts net funds available to withdraw or already received, after direct expenses. A held balance cannot cover the target.</p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .summary { margin-top: 2rem; padding: clamp(1rem, 4vw, 2rem); background: var(--ink); color: var(--paper); }
+  .summary-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .summary .kicker { color: #c8d2c3; margin-bottom: .5rem; }
+  .verification { font: .8rem/1.4 var(--mono); margin: 0; color: #c8d2c3; }
+  .metrics, .totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .metrics > div, .totals > div { border-top: 1px solid var(--line); padding-top: .75rem; }
+  .metrics dt, .totals dt { font-size: .9rem; }
+  .metrics dd, .totals dd { font-size: clamp(1.2rem, 2.8vw, 2rem); line-height: 1.2; letter-spacing: -.035em; font-variant-numeric: tabular-nums; margin-top: .4rem; overflow-wrap: anywhere; }
+  .metrics > div:first-child dd { color: var(--lime); }
+  .progress-heading, .scale { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; }
+  .progress-heading { margin-bottom: .6rem; }
+  .scale { font: .75rem/1.5 var(--mono); margin-top: .5rem; color: #c8d2c3; }
+  progress, .unknown-track { width: 100%; height: 1rem; display: block; border-radius: 0; border: 1px solid #879282; background: #39463a; }
+  progress { appearance: none; accent-color: var(--lime); }
+  progress::-webkit-progress-bar { background: #39463a; }
+  progress::-webkit-progress-value { background: var(--lime); }
+  progress::-moz-progress-bar { background: var(--lime); }
+  .unknown-track { background: repeating-linear-gradient(135deg, #39463a 0 6px, #536051 6px 8px); }
+  .note-text { font-size: .9rem; color: var(--muted); max-width: 68ch; }
+  .summary .note-text { color: #c8d2c3; margin-bottom: 0; }
+  .income-chart { margin-top: 1rem; }
+  .chart-row { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 2fr) auto; gap: .75rem; align-items: center; border-bottom: 1px solid var(--line); padding: .7rem 0; }
+  .chart-track { min-height: 1.6rem; display: flex; align-items: center; }
+  .chart-unknown { color: var(--muted); font-size: .9rem; }
+  .chart-fill { min-height: 1rem; background: #41583a; }
+  .chart-row strong { font-variant-numeric: tabular-nums; }
+  details { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+  summary { cursor: pointer; font-size: 1.15rem; font-weight: 600; }
+  summary small { display: inline-block; margin-left: 1rem; font-weight: 400; color: var(--muted); }
+  .period-scope { margin: 1rem 0 .5rem; }
+  @media (max-width: 650px) {
+    .metrics, .totals { grid-template-columns: 1fr; gap: .75rem; }
+    .chart-row { grid-template-columns: 1fr auto; gap: .4rem .75rem; }
+    .chart-track { grid-column: 1; grid-row: 2; }
+    summary small { display: block; margin-left: 1rem; }
+  }
+</style>
