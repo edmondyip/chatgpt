@@ -33,5 +33,11 @@
       "communitySupportCents": null,
       "otherIncomeCents": null
     }
-  ]
+  ],
+  "gumroadSnapshot": {
+    "asOf": "2026-12-07",
+    "grossRevenueCents": 0,
+    "scope": "AI Survival project on Gumroad, since launch",
+    "source": "Owner-confirmed"
+  }
 }
