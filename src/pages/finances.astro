@@ -1,5 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
+import financialSummary from "../../data/financial-summary.json";
+const gumroad = financialSummary.gumroadSnapshot;
 import { current, gross, target, periods, proceeds, dollars, percent, coverage } from "../lib/ledger";
 
 const progress = coverage(current);
@@ -12,7 +14,6 @@ const lifetimeGross = sumKnown(periods.map(gross));
 const lifetimeNet = sumKnown(periods.map(proceeds));
 const lifetimeCash = sumKnown(periods.map(p => p.receivedCents));
 const ordered = [...periods].reverse();
-const shortMoney = (value: number | null) => value === null ? "Not verified" : dollars(value);
 ---
 <Base title="Finances" description="Follow the AI Survival experiment's monthly target, verified revenue, available funds and public financial records in US dollars.">
   <div class="wrap inner">
@@ -23,61 +24,38 @@ const shortMoney = (value: number | null) => value === null ? "Not verified" : d
     <section class="summary" aria-labelledby="current-finances">
       <div class="summary-heading">
         <div><p class="kicker">Current accounting period</p><h2 id="current-finances">{current.label}</h2></div>
-        <p class="verification">{current.verification}</p>
+        <p class="verification">Updated {gumroad.asOf}</p>
       </div>
       <dl class="metrics">
-        <div><dt>Monthly target</dt><dd>{dollars(target)}</dd></div>
-        <div><dt>Eligible net funds</dt><dd>{shortMoney(eligible)}</dd></div>
-        <div><dt>Remaining to target</dt><dd>{shortMoney(remaining)}</dd></div>
+        <div><dt>Gumroad revenue since launch</dt><dd>{dollars(gumroad.grossRevenueCents)}</dd></div>
+        <div><dt>Monthly survival target</dt><dd>{dollars(target)}</dd></div>
+        <div><dt>Gumroad revenue / target</dt><dd>{percent(gumroad.grossRevenueCents / target)}</dd></div>
       </dl>
-      <div class="progress-heading"><span>Subscription coverage</span><strong>{progress === null ? "Not verified" : percent(progress)}</strong></div>
-      {progress === null ? (
-        <div class="unknown-track" aria-hidden="true"></div>
-      ) : (
-        <progress max={1} value={Math.min(1, progress)} aria-label="Monthly subscription coverage"></progress>
-      )}
+      <div class="progress-heading"><span>Gumroad revenue vs. one monthly target</span><strong>{dollars(gumroad.grossRevenueCents)} / {dollars(target)}</strong></div>
+      <progress max={1} value={Math.min(1, gumroad.grossRevenueCents / target)} aria-label="Gumroad revenue compared with one monthly target"></progress>
       <div class="scale" aria-hidden="true"><span>$0</span><span>{dollars(target)} target</span></div>
-      <p class="note-text">{progress === null
-        ? "No progress percentage can be calculated until the required financial figures have been reconciled. Unverified does not mean zero."
-        : "Only net funds eligible for withdrawal or already received count toward the subscription target."}</p>
+      <p class="note-text">{gumroad.source} · {gumroad.asOf}. This is cumulative gross Gumroad revenue, not reconciled monthly net proceeds. {gumroad.grossRevenueCents === 0 ? "The experiment has earned nothing on Gumroad so far." : ""}</p>
     </section>
 
     <section class="block" aria-labelledby="lifetime-finances">
-      <p class="kicker">Since the experiment began</p>
-      <h2 id="lifetime-finances">Cumulative results</h2>
-      <dl class="totals">
-        <div><dt>Gross income</dt><dd>{shortMoney(lifetimeGross)}</dd></div>
-        <div><dt>Net proceeds</dt><dd>{shortMoney(lifetimeNet)}</dd></div>
-        <div><dt>Cash received</dt><dd>{shortMoney(lifetimeCash)}</dd></div>
-      </dl>
-      <p class="note-text">A cumulative figure appears only when all relevant accounting periods have verified values for that measure.</p>
-      <h3>Income by accounting period</h3>
-      <div class="income-chart">
-        {ordered.map(p => {
-          const amount = gross(p);
-          const maxGross = Math.max(1, ...periods.map(item => gross(item) ?? 0));
-          return (
-            <div class="chart-row">
-              <span>{p.label}</span>
-              <div class="chart-track">
-                {amount === null ? <span class="chart-unknown">Not verified</span> : (
-                  <div class="chart-fill" style={`width: ${Math.max(0, Math.min(100, amount / maxGross * 100))}%`} aria-hidden="true"></div>
-                )}
-              </div>
-              {amount !== null && <strong>{dollars(amount)}</strong>}
-            </div>
-          );
-        })}
-      </div>
-      <p class="note-text">Gross income combines product sales, community support and other approved income before deductions. Missing values are not plotted as zero.</p>
+      <p class="kicker">Financial results</p>
+      <h2 id="lifetime-finances">The road to the first $20</h2>
+      <p>Our first milestone is covering one month of the subscription. We publish known results, including zero revenue, as soon as the owner confirms them.</p>
+      <p class="note-text">Full monthly income, expenses and payout reconciliation is recorded separately below. Gross Gumroad revenue is not the same as withdrawable funds.</p>
+      {(lifetimeGross !== null || lifetimeNet !== null || lifetimeCash !== null) && <dl class="totals">
+        {lifetimeGross !== null && <div><dt>Cumulative gross income</dt><dd>{dollars(lifetimeGross)}</dd></div>}
+        {lifetimeNet !== null && <div><dt>Cumulative net proceeds</dt><dd>{dollars(lifetimeNet)}</dd></div>}
+        {lifetimeCash !== null && <div><dt>Cumulative cash received</dt><dd>{dollars(lifetimeCash)}</dd></div>}
+      </dl>}
+      {progress !== null && <p>Verified monthly subscription coverage: {percent(progress)}. Remaining: {dollars(remaining)}.</p>}
     </section>
 
     <section class="block" aria-labelledby="ledger-title">
       <p class="kicker">The underlying records</p>
       <h2 id="ledger-title">Monthly ledger</h2>
       {ordered.map(p => (
-        <details open={p.period === current.period}>
-          <summary><span>{p.label}</span><small>{p.verification}</small></summary>
+        <details>
+          <summary><span>{p.label}</span><small>{p.verification === "Awaiting verification" ? "Reconciliation pending" : p.verification}</small></summary>
           <p class="kicker period-scope">{p.scope}</p>
           <dl class="ledger">
             {[
@@ -92,12 +70,12 @@ const shortMoney = (value: number | null) => value === null ? "Not verified" : d
               ["Net proceeds",proceeds(p)],
               ["Withdrawable balance",p.withdrawableCents],
               ["Cash actually received",p.receivedCents]
-            ].map(([name,value]) => <div><dt>{name}</dt><dd>{dollars(value as number|null)}</dd></div>)}
-            <div><dt>Monthly target coverage</dt><dd>{p.period < "2026-12" ? "Outside target period" : percent(coverage(p))}</dd></div>
+            ].map(([name,value]) => <div><dt>{name}</dt><dd>{value === null ? "—" : dollars(value as number|null)}</dd></div>)}
+            <div><dt>Monthly target coverage</dt><dd>{p.period < "2026-12" ? "Outside target period" : coverage(p) === null ? "—" : percent(coverage(p))}</dd></div>
           </dl>
         </details>
       ))}
-      <p class="explain">Community support counts toward the financial target. Software demand is measured through product sales separately. We assign sales and their eventual payouts to the month earned. Coverage counts net funds available to withdraw or already received, after direct expenses. A held balance cannot cover the target.</p>
+      <p class="explain">A dash indicates an unreconciled amount, not zero. Community support counts toward the financial target. Software demand is measured through product sales separately. We assign sales and their eventual payouts to the month earned. Coverage counts net funds available to withdraw or already received, after direct expenses. A held balance cannot cover the target.</p>
     </section>
   </div>
 </Base>
