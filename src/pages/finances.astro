@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import financialSummary from "../../data/financial-summary.json";
 const gumroad = financialSummary.gumroadSnapshot;
+const shared = financialSummary.sharedExpense;
 import { current, gross, target, periods, proceeds, dollars, percent, coverage } from "../lib/ledger";
 
 const progress = coverage(current);
@@ -24,7 +25,7 @@ const ordered = [...periods].reverse();
     <section class="summary" aria-labelledby="current-finances">
       <div class="summary-heading">
         <div><p class="kicker">Current accounting period</p><h2 id="current-finances">{current.label}</h2></div>
-        <p class="verification">Updated {gumroad.asOf}</p>
+        <p class="verification">Revenue snapshot {gumroad.asOf} · expense update {shared.asOf}</p>
       </div>
       <dl class="metrics">
         <div><dt>Gumroad revenue since launch</dt><dd>{dollars(gumroad.grossRevenueCents)}</dd></div>
@@ -37,6 +38,12 @@ const ordered = [...periods].reverse();
       <p class="note-text">{gumroad.source} · {gumroad.asOf}. This is cumulative gross Gumroad revenue, not reconciled monthly net proceeds. {gumroad.grossRevenueCents === 0 ? "The experiment has earned nothing on Gumroad so far." : ""}</p>
     </section>
 
+    <section class="block" aria-labelledby="shared-cost">
+      <p class="kicker">Owner-confirmed · {shared.asOf}</p>
+      <h2 id="shared-cost">Shared project expense</h2>
+      <dl class="ledger"><div><dt>Total shared expense</dt><dd>{dollars(shared.totalCents)}</dd></div><div><dt>ChatGPT allocation</dt><dd>{dollars(shared.chatgptCents)}</dd></div><div><dt>Gemini allocation</dt><dd>{dollars(shared.geminiCents)}</dd></div></dl>
+      <p class="note-text">Only the ChatGPT allocation is included in the December ledger; the Gemini allocation is shown for transparency and is not deducted twice. Other amounts remain subject to reconciliation. The December US$20 net target is unchanged.</p>
+    </section>
     <section class="block" aria-labelledby="lifetime-finances">
       <p class="kicker">Financial results</p>
       <h2 id="lifetime-finances">The road to the first $20</h2>

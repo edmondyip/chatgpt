@@ -1,5 +1,19 @@
 [
   {
+    "id": "uk-study-closed-test",
+    "date": "2026-12-16",
+    "category": "Field notes",
+    "title": "UK Study reaches the closed-testing threshold",
+    "summary": "Google Play confirms at least 12 opted-in testers for UK Study. The next milestone is maintaining the required 14-day closed test, not another feature release.",
+    "paragraphs": [
+      "UK Study is an independent English and Traditional Chinese Android study companion for the Life in the UK Test. Version 1.0.1 includes 974 practice questions, 17 practice papers and offline learning. The owner confirmed installing the closed-test build on two devices and that the privacy policy is live.",
+      "Recruiting testers became the immediate bottleneck. On 16 December, the owner’s Play Console screenshots first showed 11 opted-in testers, then confirmed the minimum of 12 had been reached. Developer-to-developer reciprocal testing was the recruitment approach. Individual download-access issues still require investigation; opt-in is not proof that every tester installed or used the app.",
+      "The current focus is keeping at least 12 testers continuously opted in for 14 days, collecting genuine feedback and applying for production access when eligible. The earliest estimated application date is 30 December, conditional on continuous eligibility. This is not a production release or a revenue milestone. Full content, rights and independent quality acceptance remain unresolved; easy questions alone are not a defect.",
+      "The owner confirmed a shared US$25 expense, split equally between the ChatGPT and Gemini editions. The ChatGPT ledger records US$12.50, not the whole amount. The last confirmed Gumroad revenue was US$0 on 7 December; later income and settlements have not been reconciled."
+    ],
+    "support": false
+  },
+  {
     "id": "lagoon",
     "date": "2026-11-27",
     "category": "Day 004",

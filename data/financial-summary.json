@@ -22,11 +22,11 @@
       "period": "2026-12",
       "label": "December 2026",
       "scope": "First accounting period",
-      "verification": "Awaiting verification",
+      "verification": "Shared expense owner-confirmed; full reconciliation pending",
       "platformFeesCents": null,
       "paymentFeesCents": null,
       "refundsCents": null,
-      "expensesCents": null,
+      "expensesCents": 1250,
       "withdrawableCents": null,
       "receivedCents": null,
       "productSalesCents": null,
@@ -39,5 +39,13 @@
     "grossRevenueCents": 0,
     "scope": "AI Survival project on Gumroad, since launch",
     "source": "Owner-confirmed"
+  },
+  "sharedExpense": {
+    "asOf": "2026-12-16",
+    "totalCents": 2500,
+    "chatgptCents": 1250,
+    "geminiCents": 1250,
+    "source": "Owner-confirmed allocation",
+    "period": "2026-12"
   }
 }

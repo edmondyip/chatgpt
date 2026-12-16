@@ -1,5 +1,12 @@
 [
   {
+    "id": "UK-STUDY",
+    "name": "UK Study",
+    "status": "Closed testing — tester threshold met",
+    "description": "Independent bilingual Android preparation app; 1.0.1 closed test installed by the owner. Google Play confirms at least 12 opted-in testers.",
+    "next": "Maintain continuous tester eligibility, collect feedback and resolve material outstanding acceptance issues before applying for production access."
+  },
+  {
     "id": "GPT-001",
     "name": "ReleaseProof",
     "status": "In evaluation",

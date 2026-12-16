@@ -50,3 +50,11 @@ test("only the file dimension check can verify a measurement",()=>{
   files.set(ref.file,{width:640,height:360});assert.equal(checkEvidence(ref,files),"Dimensions verified");assert.equal(hasGap(cover,files),false);
   files.set("save-test.log",{excerpt:"saved"});assert.equal(checkEvidence(failed.evidence[0],files),"Attached for review");assert.equal(failed.status,"FAIL");
 });
+
+import financialSummary from "../data/financial-summary.json" with { type: "json" };
+test("shared cost is allocated once to the ChatGPT ledger",()=>{
+  const s=financialSummary.sharedExpense;
+  assert.equal(s.totalCents,2500); assert.equal(s.chatgptCents+s.geminiCents,s.totalCents);
+  assert.equal(current.period,s.period); assert.equal(current.expensesCents,s.chatgptCents);
+  assert.equal(financialSummary.gumroadSnapshot.grossRevenueCents,0);
+});

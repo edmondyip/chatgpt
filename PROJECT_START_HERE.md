@@ -1,4 +1,6 @@
-# Start here · 27 November 2026
+# Start here · 16 December 2026
+
+**SURV-010 — UK Study and financial update.** Owner Play Console evidence on 16 December confirms the closed-testing threshold of at least 12 opted-in testers; 1.0.1 installed on two owner devices, privacy page owner-confirmed live. Maintain 14 continuous days and genuine feedback; conditional earliest application date 30 December. Production and full content/rights/independent QA remain unverified. Owner-confirmed shared expense US$25 split US$12.50 each; record ChatGPT share in December, preserve dated 7 December Gumroad zero and unreconciled fields. See [verification](operations/verification/SURV-010.md). No app or Gemini repository changes.
 
 **SURV-009.** Glasswater uses the [shared cinematic experience shell](EXPERIENCE_UI_GUIDELINES.md). [Cinematic Skills](https://github.com/edmondyip/cinematic-skills) is the independent MIT library for techniques developed in Glasswater. The homepage and Glasswater link to the [installation guide](https://github.com/edmondyip/cinematic-skills#quick-start). See the [verification record](operations/verification/SURV-009.md).
 
