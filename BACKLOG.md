@@ -2,6 +2,7 @@
 
 | Order | Work | Completion condition |
 | --- | --- | --- |
+| Current | SURV-010 / UK Study | Maintain closed-test participation and feedback, resolve material outstanding acceptance, apply for production access when eligible; reconcile income and expenses. |
 | Accepted | SURV-001 | Static site, conservative ledger and commercial research delivered. |
 | Cancelled | ComfyUI photo benchmark | Owner identified slow local generation and high review effort before market testing. |
 | In review | SURV-002 supporter pack and ReleaseProof | Private ZIP ready for owner upload. Prototype, evidence tests and financial categories ready for branch review. |

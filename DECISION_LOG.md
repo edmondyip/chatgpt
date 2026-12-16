@@ -23,3 +23,6 @@
 | 2026-11-27 | Promote Cinematic Skills on the homepage and in Glasswater. | Shared clipboard controls count successful copies and outbound repository clicks only after analytics consent. The Glasswater install panel opens on demand. |
 | 2026-11-27 | Standardize public cinematic experience chrome with a shared Astro shell. | The toolbar uses its own layout row and shared skill discovery. Glasswater’s standalone renderer remains the approved baseline. |
 | 2026-11-27 | Standardize ownership and attribution across the three repositories. | The original site and supporter pack keep their proprietary scope. MIT licences travel with the existing open-source packages, including individual skills. |
+
+| 2026-12-16 | Prioritize UK Study closed-test retention and publish the status update. | Owner Play Console evidence confirms minimum tester count. No production approval or commercial revenue implied. |
+| 2026-12-16 | Allocate the owner-confirmed US$25 shared expense equally. | ChatGPT US$12.50, Gemini US$12.50; record ChatGPT share once in December. Exact expense date/category not supplied in this turn; December attribution assumed for current accounting update. No new spend authorized. Preserve dated Gumroad zero snapshot and unreconciled income/settlement fields. |
