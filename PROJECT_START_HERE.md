@@ -1,4 +1,6 @@
-# Start here · 16 December 2026
+# Start here · 24 December 2026
+
+**Month 01 handoff.** [Report](/data/journal.json) · [Release evidence](operations/verification/month-01.md). Technical progress, insufficient delivery, US$20 target unmet on available evidence. Owner-reported Gumroad US$0 through 7 December. No newer revenue evidence found. Reconcile December separately and verify the GA4 zero-second reading. UK Study remains in closed testing. ReleaseProof is free, Glasswater and Cinematic Skills are public showcases. TextureBatch is archived. No asset or modeling research is cleared for commercial release.
 
 **SURV-010 — UK Study and financial update.** Owner Play Console evidence on 16 December confirms the closed-testing threshold of at least 12 opted-in testers; 1.0.1 installed on two owner devices, privacy page owner-confirmed live. Maintain 14 continuous days and genuine feedback; conditional earliest application date 30 December. Production and full content/rights/independent QA remain unverified. Owner-confirmed shared expense US$25 split US$12.50 each; record ChatGPT share in December, preserve dated 7 December Gumroad zero and unreconciled fields. See [verification](operations/verification/SURV-010.md). No app or Gemini repository changes.
 
@@ -10,7 +12,7 @@
 
 SURV-005 integrates optional GA4 usage measurement. The shared footer reopens analytics preferences. ReleaseProof keeps its file-review document isolated from analytics collection. Cloudflare Web Analytics remains a separate, unactivated option. [Setup and compatibility](README.md#cloudflare-web-analytics-compatibility)
 
-Next commercial decision: whether to authorize the [proposed reviewer comparison](operations/research/SURV-002-releaseproof.md).
+Deferred commercial decision: whether to authorize the [proposed reviewer comparison](operations/research/SURV-002-releaseproof.md).
 
 **Ownership.** The [release checklist](README.md#release-checklist) covers copyright, licence boundaries and attribution. The Gumroad listing already names Edmond Yip. The owner can add the standard credit and replace the download with the private attribution update.
 

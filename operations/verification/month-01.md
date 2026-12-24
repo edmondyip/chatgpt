@@ -1,0 +1,15 @@
+# Month 01 · 24 December 2026
+
+Workflow 2.1.0. Owner authorized this static reporting update and publication after checks. No spending, new product, tracker, fulfilment, rights or acceptance changes. Market and technology gates for new development do not apply. This review grants no product acceptance.
+
+## Evidence and decisions
+
+- Main 2ac1055 plus finance and UK Study drafts through 655efe5. See [SURV-010](SURV-010.md) for Play evidence and expense attribution. Ledger history contains no verified later revenue. US$0 is the owner's 7 December Gumroad gross. Neither a verified all-channel zero nor a precise coverage percentage follows.
+- Owner brief supplies project dispositions and GA4 snapshots through 22 December. 337 / 23 rounds to 14.7. Verify 0s before interpretation. Workflow migration guidance and the 30 November TextureBatch archive record support the research classifications. Village Gate 03 failure follows the owner's assessment.
+- Public checks found ReleaseProof usable on the web, no separate GitHub release in the site repository, both MIT projects and six skill links available. Gumroad published and in stock, US$0 minimum and US$5 suggested. No checkout, private accounts, downloads or settlement tested.
+
+## Candidate checklist
+
+- Stage 05 PASS. Node 24.15.0, npm ci --offline, npm test (9 passed), npm run check (clean), npm run build (7 pages). Internal files and fragments resolved. All seven pages carry ownership credit. README, About, footer, experience panel and existing MIT notices reviewed. No package or proprietary download redistributed.
+- Stage 06 PASS for the website update. Independent Chrome review at 1440×900, 390×844 and 320×568 covered report, links, ledger, statuses, headings, labels and image alternatives. ReleaseProof isolated C02 and completed four reviews. Glasswater rendered at all eight guideline sizes with controls, reset, modal scrolling, keyboard focus, mouse and emulated touch. Clipboard and consent checks used controlled browser inputs. No hardware, screen reader or live analytics validation.
+- Stage 07 requires a production check after main advances. Verify the report anchor, US$0 and dates, catalogue, demos and public navigation against the built output. Use the main Workers deployment result and actual live content. December draft preview failures used a separate preview command. See GitHub checks for release history.

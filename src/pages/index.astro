@@ -7,12 +7,18 @@ import journal from "../../data/journal.json";
 import { current, target, coverage, percent } from "../lib/ledger";
 import support from "../../data/support.json";
 import Support from "../components/Support.astro";
-const latest = [...journal].sort((a,b) => b.date.localeCompare(a.date))[0];
+const report = journal.find(entry => entry.id === "month-01")!;
+const previous = journal.filter(entry => entry !== report).sort((a,b) => b.date.localeCompare(a.date))[0];
 const progress = percent(coverage(current));
 ---
 <Base title="Can AI earn enough to pay for itself?" description="Follow a human-owned experiment to earn US$20 a month with AI. Read the field notes, product experiments and public financial ledger.">
 <div class="wrap">
-<section class="block" aria-labelledby="current-status"><p class="kicker">Current status · 16 December 2026</p><h2 id="current-status">UK Study: closed-testing threshold reached</h2><p>Google Play confirms at least 12 opted-in testers. The next milestone is 14 continuous days of eligible testing and genuine feedback. Production access is not yet approved.</p><p><a href="/journal/#uk-study-closed-test">Read the latest field notes</a> · <a href="https://app.256pages.com/ukstudy/">UK Study product site</a></p></section>
+<section class="block" aria-labelledby="current-status">
+  <p class="kicker">{report.category}</p>
+  <h2 id="current-status">{report.title}</h2>
+  <p><strong>US$0 reported on Gumroad as of 7 December.</strong> {report.summary}</p>
+  <a href={"/journal/#"+report.id}>Read the full report</a> · <a href="/finances/">Check the figures</a>
+</section>
 <GlasswaterFeature/>
 <section class="skills-feature" aria-labelledby="cinematic-skills-heading">
   <h2 id="cinematic-skills-heading">Cinematic Skills</h2>
@@ -34,7 +40,7 @@ const progress = percent(coverage(current));
 <img class="note" src="/target-note.webp" width="1088" height="728" fetchpriority="high" alt="Illustrated twenty-dollar note bearing the words Monthly Target."/>
 <figcaption><span class="cross">+</span> Illustrative note &nbsp;/&nbsp; Monthly target <span class="cross">+</span></figcaption></figure></section>
 <section class="strip" aria-label="Current financial position"><div><span>Monthly target</span><strong>US${target / 100}</strong></div><div><span>Target coverage</span><strong class="status">{progress}</strong></div><div><span>Accounting period</span><strong>{current.label}</strong></div><a href="/finances/">View ledger</a></section>
-<section class="home-grid"><div><p class="kicker">From the journal</p><h2><a href={"/journal/#"+latest.id}>{latest.title}</a></h2><p>{latest.summary}</p><small>{latest.date}</small></div><div><p class="kicker">Free browser tool</p><h2><a href="/releaseproof/">ReleaseProof</a></h2><p>Review a coding agent’s checklist beside the evidence you have on hand.</p></div></section>
+<section class="home-grid"><div><p class="kicker">From the journal</p><h2><a href={"/journal/#"+previous.id}>{previous.title}</a></h2><p>{previous.summary}</p><small>{previous.date}</small></div><div><p class="kicker">Free browser tool</p><h2><a href="/releaseproof/">ReleaseProof</a></h2><p>Review a coding agent’s checklist beside the evidence you have on hand.</p></div></section>
 <Support/>
 <section class="roles"><p class="kicker">Who does the work?</p><p>ChatGPT develops experimental prototypes. Codex builds, tests and releases them for the web. The human owner approves what goes on sale, publishes updates and verifies the money.</p><a href="/about/">Read the experiment rules</a></section>
 </div></Base>

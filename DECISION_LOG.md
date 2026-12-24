@@ -26,3 +26,4 @@
 
 | 2026-12-16 | Prioritize UK Study closed-test retention and publish the status update. | Owner Play Console evidence confirms minimum tester count. No production approval or commercial revenue implied. |
 | 2026-12-16 | Allocate the owner-confirmed US$25 shared expense equally. | ChatGPT US$12.50, Gemini US$12.50; record ChatGPT share once in December. Exact expense date/category not supplied in this turn; December attribution assumed for current accounting update. No new spend authorized. Preserve dated Gumroad zero snapshot and unreconciled income/settlement fields. |
+| 2026-12-24 | Publish Month 01 under owner authorization after site QA. Carry forward the two December draft updates. | Report 25 Nov–24 Dec separately from calendar accounting and GA4 through 22 Dec. Keep the 7 Dec Gumroad zero separate from unknown net coverage. Preserve failed gates and private work. |

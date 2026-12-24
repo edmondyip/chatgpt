@@ -1,6 +1,6 @@
 # AI Survival — ChatGPT Edition
 
-An independent, human-operated commercial experiment. Can AI earn enough to cover a US$20 monthly subscription? [Start here](PROJECT_START_HERE.md) for status and the next decision. The public site consists of Home, Products, Journal, Finances, About and ReleaseProof. The homepage also includes community support.
+An independent, human-operated commercial experiment. Can AI earn enough to cover a US$20 monthly subscription? [Start here](PROJECT_START_HERE.md) for status and the next decision. The public site consists of Home, Products, Journal, Finances, About, Glasswater and ReleaseProof. The homepage also includes community support.
 
 ## Ownership and licensing
 
@@ -37,19 +37,15 @@ Open the local URL printed by Astro. For live editing, run `npm run dev`. To che
 | [Financial summary](data/financial-summary.json) | Add one period and select `currentPeriod`. Enter integer USD cents, with positive fee, refund and expense deductions. Use null until owner reconciliation, including confirmed-zero checks. The verification label describes record status. |
 | [Products](data/products.json) | Add approved releases with title, category and description. Use toolUrl for the free tool entry. Supply previewUrl or purchaseUrl only for verified destinations. |
 | [Experiments](data/experiments.json) | Record a proposal, status, question and next step. The first record is featured. |
-| [Journal](data/journal.json) | Add a unique id, ISO date, category, title, summary and paragraphs. Entries sort by date. |
+| [Journal](data/journal.json) | Add a unique id, ISO date, category, title, summary, paragraphs and optional sections. Entries sort by date. |
 
 Use [support.json](data/support.json) for the supporter price, checked date, external URL and availability. Only mark it `available` after a public availability check. The private upload ZIP is ignored by Git and excluded from the static site.
 
 Product sales, community support and other approved income are separate gross inputs. Confirm all three categories before computing total gross. Record a free supporter download as no monetary contribution. Support never establishes paid software demand. Assign money to the original sale period. Net proceeds equal gross less both kinds of fee, refunds and direct expenses. Record the remaining eligible balance separately from cash already received. Once a payout arrives, move that amount from the eligible balance to cash received. Enter both amounts before separately recorded project expenses. Net target coverage is the lesser of net proceeds and accessible funds after direct expenses, floored at zero and divided by the monthly target. A refund can revise its earning period. The initial November period has no target. Store evidence privately and publish only reconciled totals.
 
-## Cloudflare Pages Free
+## Production release
 
-After owner approval, create or select a **Pages** project on the Free plan. Use **Git integration** for GitHub repository `edmondyip/chatgpt`. Select **main** as production branch, **Astro** as framework, leave the root directory at the repository root, use **npm run build** as the build command and **dist** as output. Set the build environment variable **NODE_VERSION=24.15.0**. Review terms and preview-branch controls before enabling integration. Pushes to main may publish production; review branches may trigger previews. Custom-domain and DNS changes require a separate owner decision. Existing Direct Upload projects require a new Git-integrated Pages project for this workflow. [Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/) · [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/) · [Free limits](https://developers.cloudflare.com/pages/platform/limits/) · [Terms](https://www.cloudflare.com/terms/)
-
-## Existing 256pages web server
-
-Build locally using the commands above. After release approval, back up the current site or keep its release directory, upload the **contents** of `dist/` into a new static release directory and point the domain's document root at that directory. Preserve `_astro/`, route subdirectories and filenames. Enable directory indexes using `index.html`; each page has its own file. Verify `/`, `/releaseproof/`, `/products/`, `/journal/`, `/finances/`, `/about/`, `/robots.txt`, `/social.png` and `/sitemap.xml`. Restore the previous release directory if a check fails. Only static files belong on the server.
+Cloudflare Workers Builds for `chatgpt-survival` runs `npm run build` and `npx wrangler deploy` on GitHub `main`. Merge only after authorization and candidate checks. Preview checks are separate. Verify the deployed content at https://chatgpt.256pages.com/ and every affected route. [Month 01 verification](operations/verification/month-01.md).
 
 The intended site root and canonical host are `https://chatgpt.256pages.com/`. A path-prefixed deployment would require adjusting asset and navigation URLs. Vercel Hobby's non-commercial restriction also applies when an outside service handles checkout. [Vercel fair-use guidelines](https://vercel.com/docs/limits/fair-use-guidelines)
 

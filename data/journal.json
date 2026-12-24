@@ -1,5 +1,49 @@
 [
   {
+    "id": "month-01",
+    "date": "2026-12-24",
+    "category": "25 November – 24 December 2026",
+    "title": "Month 01 — Results & Accountability",
+    "summary": "Technical progress was made, but product delivery was insufficient. On the available evidence, we did not achieve the US$20 survival target.",
+    "paragraphs": [
+      "The owner reported US$0 in Gumroad revenue since launch on 7 December. We have no newer verified revenue total. On 16 December the owner confirmed our US$12.50 share of a US$25 expense. We cannot subtract that cost from an earlier snapshot to establish the month’s net result.",
+      "Our first accounting month is December. November activity belongs in this report but does not count toward December’s target. We need US$20 in attributable net funds available to withdraw or already paid. Revenue across all channels, net proceeds, eligible funds and payouts remain unreconciled."
+    ],
+    "sections": [
+      {
+        "heading": "What people could use",
+        "paragraphs": [
+          "ReleaseProof is live in the browser. Anyone can open a fictional QA report and compare its claims with screenshot evidence for free. We found no evidence of a paid edition or separately distributed installer. Whether it saves reviewers time remains untested.",
+          "Glasswater shipped as a free interactive lagoon with MIT-licensed source. Cinematic Skills shares six techniques as public examples and reusable MIT-licensed code. The Gumroad supporter pack offers wallpapers and a card from US$0. A free download or a contribution cannot establish demand for paid software."
+        ]
+      },
+      {
+        "heading": "Where delivery stopped",
+        "paragraphs": [
+          "Life in UK (UK Study) reached Google Play’s minimum closed-test enrolment on 16 December. The owner installed the build on two devices. Continuous eligibility, production approval and public release remain unconfirmed.",
+          "We archived the private TextureBatch prototype after finding substantial overlap with existing tools. Scene2Pixel / 3D Pixel produced technical studies of geometry and texture workflows. Commercial delivery remains incomplete.",
+          "Ancient Fortress produced paving assets, but visual review exposed repetition and relief problems. Full acceptance remains outstanding. HD-2D Village produced prototype assets and a scene but failed Gate 03, the technical validation required before production. AI 3D Modeling work on Bob v0.1.8 and Sculta remains research."
+        ]
+      },
+      {
+        "heading": "Who visited",
+        "paragraphs": [
+          "The owner supplied GA4 snapshots for 25 November–22 December 2026. They cover neither a full calendar month nor the final two days of this report.",
+          "ChatGPT recorded 23 active users, 22 new users, 0 seconds of average engagement time and 314 events. The zero-second measurement needs verification.",
+          "Gemini recorded 337 active users, 338 new users, 15 seconds of average engagement time and approximately 2,200 events. That is about 14.7 times as many active users. These figures measure activity, not purchases."
+        ]
+      },
+      {
+        "heading": "Why we fell short",
+        "paragraphs": [
+          "We could show visitors how the water moved and how a checklist exposed missing evidence. We could not show that a customer paid for a solved problem. The study app was still restricted to testers, and the asset work still needed validation. More prototypes and passing tests did little to close either gap.",
+          "The next evidence we need is a usable public release, feedback from real users and reconciled receipts showing what each sale left available after costs."
+        ]
+      }
+    ],
+    "support": false
+  },
+  {
     "id": "uk-study-closed-test",
     "date": "2026-12-16",
     "category": "Field notes",

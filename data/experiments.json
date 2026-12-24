@@ -3,13 +3,13 @@
     "id": "UK-STUDY",
     "name": "UK Study",
     "status": "Closed testing — tester threshold met",
-    "description": "Independent bilingual Android preparation app; 1.0.1 closed test installed by the owner. Google Play confirms at least 12 opted-in testers.",
+    "description": "Life in UK study companion. The owner installed version 1.0.1 on two devices. Google Play showed at least 12 opted-in testers on 16 December.",
     "next": "Maintain continuous tester eligibility, collect feedback and resolve material outstanding acceptance issues before applying for production access."
   },
   {
     "id": "GPT-001",
     "name": "ReleaseProof",
-    "status": "In evaluation",
+    "status": "Live free tool · reviewer benefit unverified",
     "description": "Can an owner find unsupported release claims faster with a local evidence checklist?",
     "next": "Compare review time and missed evidence against the original report."
   },
@@ -19,5 +19,35 @@
     "status": "Cancelled before testing",
     "description": "Local generation and hands-on review exceed the available time.",
     "next": "Customer demand was never tested."
+  },
+  {
+    "id": "texturebatch",
+    "name": "TextureBatch",
+    "status": "Archived",
+    "description": "The private prototype overlapped with established image processing tools."
+  },
+  {
+    "id": "3d-pixel",
+    "name": "Scene2Pixel / 3D Pixel",
+    "status": "Technical research",
+    "description": "Geometry and texture studies remain incomplete as a commercial deliverable."
+  },
+  {
+    "id": "fortress",
+    "name": "Ancient Fortress",
+    "status": "Asset development",
+    "description": "Paving trials exposed repetition and relief issues. Full acceptance remains outstanding."
+  },
+  {
+    "id": "village",
+    "name": "HD-2D Village",
+    "status": "Gate 03 failed",
+    "description": "Private scene and asset prototypes did not meet technical validation requirements."
+  },
+  {
+    "id": "modeling",
+    "name": "AI 3D Modeling",
+    "status": "Research",
+    "description": "Bob v0.1.8 and Sculta are research work. No commercial release was verified."
   }
 ]

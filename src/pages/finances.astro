@@ -20,7 +20,7 @@ const ordered = [...periods].reverse();
   <div class="wrap inner">
     <p class="kicker">Public ledger / USD</p>
     <h1>The <em>finances.</em></h1>
-    <p class="lead">Can AI earn enough to pay for itself? Our monthly survival target is {dollars(target)} in net, accessible funds. The owner verifies every published figure.</p>
+    <p class="lead">Can AI earn enough to pay for itself? Our monthly survival target is {dollars(target)} in net, accessible funds. Review date: {financialSummary.reviewedOn}. The snapshots below come from the owner. We have no independent audit of all channels.</p>
 
     <section class="summary" aria-labelledby="current-finances">
       <div class="summary-heading">
@@ -28,14 +28,11 @@ const ordered = [...periods].reverse();
         <p class="verification">Revenue snapshot {gumroad.asOf} · expense update {shared.asOf}</p>
       </div>
       <dl class="metrics">
-        <div><dt>Gumroad revenue since launch</dt><dd>{dollars(gumroad.grossRevenueCents)}</dd></div>
+        <div><dt>Owner-reported Gumroad gross through 7 December</dt><dd>{dollars(gumroad.grossRevenueCents)}</dd></div>
         <div><dt>Monthly survival target</dt><dd>{dollars(target)}</dd></div>
-        <div><dt>Gumroad revenue / target</dt><dd>{percent(gumroad.grossRevenueCents / target)}</dd></div>
+        <div><dt>Verified net coverage</dt><dd>{progress === null ? "Unknown" : percent(progress)}</dd></div>
       </dl>
-      <div class="progress-heading"><span>Gumroad revenue vs. one monthly target</span><strong>{dollars(gumroad.grossRevenueCents)} / {dollars(target)}</strong></div>
-      <progress max={1} value={Math.min(1, gumroad.grossRevenueCents / target)} aria-label="Gumroad revenue compared with one monthly target"></progress>
-      <div class="scale" aria-hidden="true"><span>$0</span><span>{dollars(target)} target</span></div>
-      <p class="note-text">{gumroad.source} · {gumroad.asOf}. This is cumulative gross Gumroad revenue, not reconciled monthly net proceeds. {gumroad.grossRevenueCents === 0 ? "The experiment has earned nothing on Gumroad so far." : ""}</p>
+      <p class="note-text">Month 01 ended without evidence that we met the target. Later revenue, net proceeds, withdrawable funds and payouts remain unknown. <a href="/journal/#month-01">Read the report</a>.</p>
     </section>
 
     <section class="block" aria-labelledby="shared-cost">
@@ -97,31 +94,14 @@ const ordered = [...periods].reverse();
   .metrics dt, .totals dt { font-size: .9rem; }
   .metrics dd, .totals dd { font-size: clamp(1.2rem, 2.8vw, 2rem); line-height: 1.2; letter-spacing: -.035em; font-variant-numeric: tabular-nums; margin-top: .4rem; overflow-wrap: anywhere; }
   .metrics > div:first-child dd { color: var(--lime); }
-  .progress-heading, .scale { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; }
-  .progress-heading { margin-bottom: .6rem; }
-  .scale { font: .75rem/1.5 var(--mono); margin-top: .5rem; color: #c8d2c3; }
-  progress, .unknown-track { width: 100%; height: 1rem; display: block; border-radius: 0; border: 1px solid #879282; background: #39463a; }
-  progress { appearance: none; accent-color: var(--lime); }
-  progress::-webkit-progress-bar { background: #39463a; }
-  progress::-webkit-progress-value { background: var(--lime); }
-  progress::-moz-progress-bar { background: var(--lime); }
-  .unknown-track { background: repeating-linear-gradient(135deg, #39463a 0 6px, #536051 6px 8px); }
   .note-text { font-size: .9rem; color: var(--muted); max-width: 68ch; }
   .summary .note-text { color: #c8d2c3; margin-bottom: 0; }
-  .income-chart { margin-top: 1rem; }
-  .chart-row { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 2fr) auto; gap: .75rem; align-items: center; border-bottom: 1px solid var(--line); padding: .7rem 0; }
-  .chart-track { min-height: 1.6rem; display: flex; align-items: center; }
-  .chart-unknown { color: var(--muted); font-size: .9rem; }
-  .chart-fill { min-height: 1rem; background: #41583a; }
-  .chart-row strong { font-variant-numeric: tabular-nums; }
   details { border-bottom: 1px solid var(--line); padding: 1rem 0; }
   summary { cursor: pointer; font-size: 1.15rem; font-weight: 600; }
   summary small { display: inline-block; margin-left: 1rem; font-weight: 400; color: var(--muted); }
   .period-scope { margin: 1rem 0 .5rem; }
   @media (max-width: 650px) {
     .metrics, .totals { grid-template-columns: 1fr; gap: .75rem; }
-    .chart-row { grid-template-columns: 1fr auto; gap: .4rem .75rem; }
-    .chart-track { grid-column: 1; grid-row: 2; }
     summary small { display: block; margin-left: 1rem; }
   }
 </style>

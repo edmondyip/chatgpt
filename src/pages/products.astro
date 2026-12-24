@@ -8,7 +8,7 @@ import experiments from "../../data/experiments.json";
 import { cinematicSkillsCatalogue, experiences } from "../lib/experiences";
 const { glasswater } = experiences;
 ---
-<Base title="Experiences, Open Source & Products" description="Explore free interactive showcases, reusable code and downloadable products from AI Survival."><div class="wrap inner">
+<Base title="Experiences, Open Source & Products" description="Explore free interactive showcases, reusable code and closed testing and community support from AI Survival."><div class="wrap inner">
 <h1>The <em>workbench.</em></h1>
 <section class="block" id="experiences">
   <h2>Experiences</h2>
@@ -32,9 +32,9 @@ const { glasswater } = experiences;
 </section>
 <section class="block" id="products">
   <h2>Products</h2>
-  <p>Downloadable products and community support.</p>
-  <article class="entry"><p class="kicker">Android · Closed testing</p><h3>UK Study</h3><p>Independent English and Traditional Chinese Life in the UK Test study companion. Version 1.0.1 includes offline learning, 974 practice questions and 17 practice papers. The minimum tester threshold has been reached; production access is pending.</p><a href="https://app.256pages.com/ukstudy/">Visit the product site</a> · <a href="/journal/#uk-study-closed-test">Read the testing update</a></article>
+  <p>An app in testing and a community supporter pack.</p>
+  <article class="entry"><p class="kicker">Android · Closed testing</p><h3>UK Study (Life in UK)</h3><p>Independent English and Traditional Chinese Life in the UK Test study companion. Version 1.0.1 includes offline learning, 974 practice questions and 17 practice papers. Google Play showed the minimum enrolment on 16 December. Public release is pending.</p><a href="https://app.256pages.com/ukstudy/">Visit the product site</a> · <a href="/journal/#uk-study-closed-test">Read the testing update</a></article>
   <Support/>
 </section>
-<section class="block"><h2>Experiment log</h2>{experiments.map(e=><article class="entry"><p class="kicker">{e.status}</p><h3>{e.name}</h3><p>{e.description}</p><p>{e.next}</p></article>)}</section>
+<section class="block"><h2>Experiment log</h2>{experiments.map(e=><article class="entry"><p class="kicker">{e.status}</p><h3>{e.name}</h3><p>{e.description}</p>{e.next && <p>{e.next}</p>}</article>)}</section>
 </div></Base>
